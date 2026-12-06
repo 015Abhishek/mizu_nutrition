@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Business details live only in `src/config/*` and content in `src/data/*`; components read from there. Why: the brief requires one editable source and no CMS.
+- Empty config values hide their UI (WhatsApp, phone, map, socials, testimonials). Why: unverified details must never be shown.
+- Form submissions go through `src/lib/leads.functions.ts` to the `submit_enquiry` / `submit_appointment_request` database functions; tables have no visitor read access. Why: validation, duplicate and rate limits are enforced in the database.
+- Blog posts are a small fixed set in `src/data/blog.ts`; move them to the database if the blog grows. Why: long text in code uses server memory.
