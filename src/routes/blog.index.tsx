@@ -11,7 +11,7 @@ import { blogCategories, posts } from "@/data/blog";
 import { cn } from "@/lib/utils";
 
 type BlogSearch = { q?: string; category?: string };
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 6;
 
 export const Route = createFileRoute("/blog/")({
   validateSearch: (search: Record<string, unknown>): BlogSearch => {
@@ -49,21 +49,18 @@ function BlogPage() {
       (!category || p.category === category) &&
       (!term || `${p.title} ${p.excerpt} ${p.category}`.toLowerCase().includes(term)),
   );
-  const filtering = Boolean(term || category);
-  const [featured, ...rest] = filtered;
-  const list = filtering ? filtered : rest;
 
   return (
     <>
       <PageHero
         label="The Healthy Read"
-        title="A little knowledge. A healthier lifestyle."
+        title="Nutrition notes and everyday guides."
         text="General nutrition information to help you make informed everyday choices. Articles are not a substitute for personal medical advice."
         crumbs={[{ label: "Home", to: "/" }, { label: "Nutrition Blog" }]}
       />
       <section className="section-y bg-cream">
         <div className="container-page">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
               {["", ...blogCategories].map((c) => (
                 <button
@@ -72,40 +69,34 @@ function BlogPage() {
                   aria-pressed={category === c}
                   onClick={() => update(withCategory(c))}
                   className={cn(
-                    "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                    category === c ? "border-forest bg-forest text-cream" : "border-forest/20 text-forest hover:border-forest",
+                    "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+                    category === c ? "border-forest bg-forest text-cream" : "border-forest/20 bg-white text-forest hover:border-forest",
                   )}
                 >
                   {c || "All"}
                 </button>
               ))}
             </div>
-            <label className="relative block w-full shrink-0 lg:w-72">
+            <label className="relative block w-full shrink-0 lg:w-64">
               <span className="sr-only">Search articles</span>
-              <Search aria-hidden className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search aria-hidden className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="search"
                 value={q}
                 onChange={(e) => update(withQ(e.target.value))}
                 placeholder="Search articles"
-                className="w-full rounded-full border border-input bg-white py-3 pr-4 pl-11 text-sm focus:border-forest focus:outline-hidden focus:ring-2 focus:ring-forest/20"
+                className="w-full rounded-full border border-input bg-white py-2.5 pr-4 pl-10 text-sm focus:border-forest focus:outline-hidden focus:ring-2 focus:ring-forest/20"
               />
             </label>
           </div>
 
-          {!filtering && featured ? (
-            <div className="mt-14">
-              <BlogCard post={featured} featured />
-            </div>
-          ) : null}
-
           {filtered.length === 0 ? (
-            <p role="status" className="mt-16 text-center text-lg text-muted-foreground">
+            <p role="status" className="mt-16 text-center text-base text-muted-foreground">
               No articles match your search yet. Try another category or search term.
             </p>
           ) : (
-            <ul className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-              {list.slice(0, visible).map((post) => (
+            <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {filtered.slice(0, visible).map((post) => (
                 <li key={post.slug}>
                   <BlogCard post={post} />
                 </li>
@@ -113,8 +104,8 @@ function BlogPage() {
             </ul>
           )}
 
-          {list.length > visible ? (
-            <div className="mt-14 text-center">
+          {filtered.length > visible ? (
+            <div className="mt-12 text-center">
               <button type="button" onClick={() => setVisible((v) => v + PAGE_SIZE)} className={ctaClass("outline")}>
                 Load More Articles
               </button>
@@ -122,7 +113,7 @@ function BlogPage() {
           ) : null}
         </div>
       </section>
-      <CTASection location="blog_cta" title="Want guidance made for you?" buttonLabel="Get Personalised Nutrition Guidance" />
+      <CTASection location="blog_cta" title="Want guidance made for you?" buttonLabel="Book Consultation" />
     </>
   );
 }

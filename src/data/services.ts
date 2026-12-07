@@ -1,9 +1,44 @@
-import weight from "@/assets/svc-weight.jpg.asset.json";
-import pcos from "@/assets/svc-pcos.jpg.asset.json";
-import diabetes from "@/assets/svc-diabetes.jpg.asset.json";
-import skin from "@/assets/svc-skin.jpg.asset.json";
-import pregnancy from "@/assets/svc-pregnancy.jpg.asset.json";
-import fitness from "@/assets/svc-fitness.jpg.asset.json";
+import { images } from "@/data/images";
+
+export type CoreService = {
+  id: string;
+  title: string;
+  shortSummary: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+};
+
+/** Primary service pillars from Misu The Diet Guru's clinical profile. */
+export const coreServices: CoreService[] = [
+  {
+    id: "clinical-nutrition",
+    title: "Clinical Nutrition & Disease Management",
+    shortSummary: "Targeted dietary care supporting natural condition management and recovery.",
+    description:
+      "Clinical dietary guidance aimed at supporting recovery from diseases and managing or reversing health conditions naturally through targeted nutrition without reliance on medication.",
+    image: images.serviceClinical,
+    imageAlt: "Nourishing green quinoa bowl with turmeric, ginger, and lemon herbal infusion",
+  },
+  {
+    id: "body-composition",
+    title: "Customized Body-Composition Diet Plans",
+    shortSummary: "Meal plans tailored around your body composition, medical profile, and routine.",
+    description:
+      "Personalized meal plans carefully designed around individual body composition, medical profile, and daily routine.",
+    image: images.serviceBody,
+    imageAlt: "Balanced Indian meal plate with whole wheat roti, dal, sprouts salad, vegetables, and raita",
+  },
+  {
+    id: "clean-eating",
+    title: "Clean Eating & Lifestyle Counseling",
+    shortSummary: "Structured one-on-one counseling for clean eating and sustainable habits.",
+    description:
+      "Structured one-on-one counseling focused on clean diets, sustainable habit building, and comprehensive life transformation.",
+    image: images.serviceLifestyle,
+    imageAlt: "Fresh greens, vegetables, lemon water, and open meal planning journal on a sunlit counter",
+  },
+];
 
 export type Service = {
   slug: string;
@@ -12,11 +47,6 @@ export type Service = {
   /** Used in WhatsApp messages: "your {whatsappLabel} consultation". */
   whatsappLabel: string;
   description: string;
-  image: string;
-  imageAlt: string;
-  /** Tailwind classes for the service's own colour identity. */
-  tone: string;
-  accent: string;
   metaTitle: string;
   metaDescription: string;
   intro: string;
@@ -39,16 +69,84 @@ const expectCommon = [
 // Edit service content here. Avoid medical diagnoses, cure claims and guaranteed outcomes.
 export const services: Service[] = [
   {
+    slug: "clinical-nutrition",
+    title: "Clinical Nutrition & Disease Management",
+    shortTitle: "Clinical Nutrition",
+    whatsappLabel: "clinical nutrition",
+    description:
+      "Clinical dietary guidance aimed at supporting recovery from diseases and managing or reversing health conditions naturally through targeted nutrition without reliance on medication.",
+    metaTitle: "Clinical Nutrition & Disease Management — Misu The Diet Guru",
+    metaDescription:
+      "Clinical dietary guidance supporting recovery and natural condition management through targeted, evidence-based nutrition.",
+    intro:
+      "Focused on sustainable life transformation and holistic management of multiple health conditions through clean, evidence-based nutrition.",
+    understanding:
+      "Moving away from temporary fad diets and unnecessary medication, clinical nutrition integrates hospital-grade knowledge with practical daily meals.",
+    focus: ["Disease management", "Evidence-based nutrition", "Clinical assessment", "Medical profile alignment", "Natural recovery support"],
+    goals: ["Supporting recovery through targeted food choices", "Managing health conditions alongside medical care", "Building clean, sustainable daily eating patterns"],
+    whoBenefits: ["Individuals managing multiple health conditions", "Clients seeking hospital-trained clinical dietetics guidance", "Anyone moving away from fad diets"],
+    approach: ["Detailed clinical assessment", "Review of medical profile and routine", "Targeted meal formulation", "Ongoing follow-up modifications"],
+    expect: expectCommon,
+    faqs: [
+      { q: "How does clinical nutrition work?", a: "Plans are built around a detailed clinical assessment, your medical profile, and clean, evidence-based everyday foods." },
+      { q: "Are temporary fad diets used?", a: "No. Guidance focuses on clean, sustainable eating habits rather than short-term restrictive diets." },
+    ],
+  },
+  {
+    slug: "body-composition",
+    title: "Customized Body-Composition Diet Plans",
+    shortTitle: "Body-Composition Plans",
+    whatsappLabel: "body-composition diet plan",
+    description:
+      "Personalized meal plans carefully designed around individual body composition, medical profile, and daily routine.",
+    metaTitle: "Customized Body-Composition Diet Plans — Misu The Diet Guru",
+    metaDescription:
+      "Personalized meal plans carefully designed around individual body composition, medical profile, and daily routine.",
+    intro:
+      "Every body and schedule is different. Your nutrition plan is built around your body composition evaluation, health profile, and daily routine.",
+    understanding:
+      "Effective nutrition planning starts with understanding your body composition alongside your medical history and practical food preferences.",
+    focus: ["Body composition evaluation", "Personalized meal plans", "Daily routine fit", "Balanced nutrition", "Progress tracking"],
+    goals: ["Aligning meals with your body composition goals", "Creating a realistic plan that fits your routine", "Reviewing progress over follow-up visits"],
+    whoBenefits: ["Clients seeking individualized body-composition guidance", "Busy professionals needing practical daily meal structures", "First-time visitors starting a tailored plan"],
+    approach: ["Body composition evaluation", "Customized diet plan formulation", "Progress evaluation in follow-ups", "Dietary modifications as you progress"],
+    expect: expectCommon,
+    faqs: [
+      { q: "Is the diet plan customized to my routine?", a: "Yes. Every plan is formulated around your individual body composition, medical profile, and daily schedule." },
+      { q: "Can the plan be adjusted later?", a: "Yes. Follow-up sessions include progress evaluation and dietary modifications as needed." },
+    ],
+  },
+  {
+    slug: "clean-eating",
+    title: "Clean Eating & Lifestyle Counseling",
+    shortTitle: "Clean Eating & Lifestyle",
+    whatsappLabel: "clean eating & lifestyle counseling",
+    description:
+      "Structured one-on-one counseling focused on clean diets, sustainable habit building, and comprehensive life transformation.",
+    metaTitle: "Clean Eating & Lifestyle Counseling — Misu The Diet Guru",
+    metaDescription:
+      "Structured one-on-one counseling focused on clean diets, sustainable habit building, and comprehensive life transformation.",
+    intro:
+      "Lasting wellness comes from clean everyday eating and consistent lifestyle habits you can maintain long term.",
+    understanding:
+      "Structured one-on-one counseling helps turn nutrition advice into steady daily routines without extreme restrictions.",
+    focus: ["Clean diets", "Sustainable habit building", "One-on-one counseling", "Life transformation"],
+    goals: ["Replacing temporary diets with clean eating", "Building habits that fit everyday life", "Staying supported through ongoing counseling"],
+    whoBenefits: ["Individuals seeking structured lifestyle guidance", "Clients looking for long-term habit transformation", "Anyone wanting calm, one-on-one support"],
+    approach: ["Understanding your current habits and routine", "Clean, everyday food guidance", "One-on-one lifestyle counseling", "Ongoing follow-up accountability"],
+    expect: expectCommon,
+    faqs: [
+      { q: "What happens in lifestyle counseling?", a: "You receive structured one-on-one guidance focused on clean eating, realistic habit building, and sustainable lifestyle changes." },
+      { q: "How are follow-ups structured?", a: "The Follow-Up Package covers two follow-up visits focused on progress evaluation, dietary modifications, and ongoing counseling." },
+    ],
+  },
+  {
     slug: "weight-management",
     title: "Weight Loss & Weight Gain Management",
     shortTitle: "Weight Management",
     whatsappLabel: "weight management",
     description:
       "Personalised nutrition strategies designed to support healthy weight management and sustainable lifestyle habits.",
-    image: weight.url,
-    imageAlt: "Balanced home-style Indian meal with rotis, dal, vegetables, salad and curd",
-    tone: "bg-sage-soft",
-    accent: "bg-sage",
     metaTitle: "Weight Management Dietitian in Ahmedabad",
     metaDescription:
       "Personalised weight loss and weight gain nutrition consultations in Ahmedabad and online, focused on balanced meals and sustainable habits.",
@@ -74,10 +172,6 @@ export const services: Service[] = [
     whatsappLabel: "PCOS nutrition",
     description:
       "Individualised nutrition guidance to support women's health, metabolic wellness and sustainable eating habits.",
-    image: pcos.url,
-    imageAlt: "Hands holding a bowl of yoghurt topped with seeds, walnuts and berries",
-    tone: "bg-peach",
-    accent: "bg-coral",
     metaTitle: "PCOS & PCOD Nutrition Consultant in Ahmedabad",
     metaDescription:
       "Individualised PCOD/PCOS nutrition guidance in Ahmedabad and online — balanced eating habits that work alongside your doctor's care.",
@@ -103,10 +197,6 @@ export const services: Service[] = [
     whatsappLabel: "diabetes and thyroid nutrition",
     description:
       "Practical nutrition guidance tailored to individual health needs, food preferences and lifestyle.",
-    image: diabetes.url,
-    imageAlt: "Bowls of whole grains and millets with fresh vegetables on a kitchen counter",
-    tone: "bg-sage-soft",
-    accent: "bg-sage",
     metaTitle: "Diabetes & Thyroid Nutrition Consultation in Ahmedabad",
     metaDescription:
       "Practical diabetes and thyroid nutrition guidance in Ahmedabad and online — balanced meal planning alongside your medical care.",
@@ -132,10 +222,6 @@ export const services: Service[] = [
     whatsappLabel: "skin and hair nutrition",
     description:
       "Nutrient-focused dietary guidance designed to support healthy skin and hair from within.",
-    image: skin.url,
-    imageAlt: "Avocado, berries, nuts, seeds and orange slices on a peach linen surface",
-    tone: "bg-peach",
-    accent: "bg-coral",
     metaTitle: "Skin & Hair Nutrition Guidance in Ahmedabad",
     metaDescription:
       "Nutrient-focused dietary guidance in Ahmedabad and online to support normal skin and hair health through balanced eating and hydration.",
@@ -160,10 +246,6 @@ export const services: Service[] = [
     whatsappLabel: "pregnancy and lactation nutrition",
     description:
       "Personalised nutrition support for the changing nutritional needs of pregnancy and breastfeeding.",
-    image: pregnancy.url,
-    imageAlt: "Expectant mother by a window holding a bowl of fresh cut fruit",
-    tone: "bg-sun-soft",
-    accent: "bg-sun",
     metaTitle: "Pregnancy & Lactation Nutrition Consultant in Ahmedabad",
     metaDescription:
       "Personalised pregnancy and breastfeeding nutrition guidance in Ahmedabad and online, coordinated with your doctor's advice.",
@@ -188,10 +270,6 @@ export const services: Service[] = [
     whatsappLabel: "fitness and lifestyle nutrition",
     description:
       "Balanced nutrition guidance to support daily energy, physical activity and healthier lifestyle habits.",
-    image: fitness.url,
-    imageAlt: "Yoga mat, water bottle, banana, almonds and a wholesome lunch box by a window",
-    tone: "bg-sage-soft",
-    accent: "bg-leaf",
     metaTitle: "Fitness & Lifestyle Nutrition Consultant in Ahmedabad",
     metaDescription:
       "Balanced fitness and lifestyle nutrition guidance in Ahmedabad and online for everyday energy, active routines and sustainable habits.",

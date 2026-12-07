@@ -1,120 +1,138 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin } from "lucide-react";
-import { Component, lazy, Suspense, useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { Leaf } from "lucide-react";
 
-import bowl from "@/assets/hero.jpg.asset.json";
-import portrait from "@/assets/misu-portrait.jpg.asset.json";
 import { BookButton, CtaArrow, ctaClass } from "@/components/common/cta";
 import { site } from "@/config/site";
+import { images } from "@/data/images";
 
-const HeroScene = lazy(() => import("@/components/three/HeroScene"));
-
-class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
-  override state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  override render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
-  }
-}
-
-/** Static decorative shapes: shown on mobile, low-power devices and when WebGL is unavailable. */
-function StaticDecor() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      <span className="drift absolute -top-4 left-2 size-14 rounded-full bg-sun" />
-      <span className="drift absolute top-1/2 -left-5 size-6 rounded-full bg-coral" style={{ "--delay": "1.2s" } as CSSProperties} />
-      <span className="drift blob-a absolute right-0 -bottom-5 size-16 bg-leaf/70" style={{ "--delay": "0.6s" } as CSSProperties} />
-    </div>
-  );
-}
-
-function HeroDecor() {
-  const [use3d, setUse3d] = useState(false);
-
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const cores = navigator.hardwareConcurrency ?? 4;
-    let webgl = false;
-    try {
-      webgl = Boolean(document.createElement("canvas").getContext("webgl2"));
-    } catch {
-      webgl = false;
-    }
-    setUse3d(desktop && !reduce && cores >= 4 && webgl);
-  }, []);
-
-  if (!use3d) return <StaticDecor />;
-  return (
-    <SceneBoundary fallback={<StaticDecor />}>
-      <Suspense fallback={null}>
-        <HeroScene />
-      </Suspense>
-    </SceneBoundary>
-  );
-}
-
-const delay = (s: number) => ({ "--delay": `${s}s` }) as CSSProperties;
+const archStyle = {
+  borderRadius: "50% 50% 1.75rem 1.75rem / 42% 42% 1.75rem 1.75rem",
+} as const;
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-cream">
-      <div aria-hidden className="blob-b absolute -top-40 -left-40 size-[28rem] bg-sage-soft" />
-      <div className="container-page relative grid items-center gap-14 pt-10 pb-16 lg:grid-cols-12 lg:gap-8 lg:pt-16 lg:pb-24">
+    <section className="relative overflow-hidden bg-[#FAFBF5]">
+      {/* Full-bleed background waves flowing edge-to-edge */}
+      <svg
+        aria-hidden
+        viewBox="0 0 1440 620"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      >
+        {/* Pale sage wash rising gracefully behind the right half */}
+        <path
+          d="M0 440C280 510 580 540 900 470C1140 415 1290 280 1440 240V620H0V440Z"
+          fill="#EDF4E2"
+        />
+        {/* Brighter soft green sweep wrapping behind lower-right of the arched portrait */}
+        <path
+          d="M840 585C1040 540 1210 385 1440 285V620H780C800 604 820 592 840 585Z"
+          fill="#D2E6B5"
+        />
+      </svg>
+
+      <div className="container-page relative z-10 grid items-center gap-10 pt-10 pb-16 md:pt-12 md:pb-20 lg:grid-cols-12 lg:gap-8 lg:pt-14 lg:pb-20">
         <div className="lg:col-span-6">
-          <p className="eyebrow rise-in text-coral-deep">Personalised Nutrition • Healthier Living</p>
-          <h1 className="mt-6 text-hero font-medium text-forest">
-            <span className="rise-in block" style={delay(0.1)}>
-              Eat <em className="text-coral-deep">Better.</em>
-            </span>
-            <span className="rise-in block" style={delay(0.22)}>
-              Feel <em className="text-coral-deep">Better.</em>
-            </span>
-            <span className="rise-in block" style={delay(0.34)}>
-              Live Better.
+          <p className="inline-flex items-center gap-2 rounded-full bg-[#E4F0D6] px-3.5 py-1.5 text-xs font-medium text-[#28592D]">
+            <Leaf aria-hidden className="size-3.5" />
+            Healthy Choices. Everyday Balance.
+          </p>
+          <h1 className="mt-5 text-hero font-medium text-balance text-[#1F3124]">
+            Personalised nutrition built around your{" "}
+            <span className="relative inline-block text-[#3A7D38]">
+              everyday life.
+              <svg
+                aria-hidden
+                viewBox="0 0 260 14"
+                fill="none"
+                preserveAspectRatio="none"
+                className="absolute -bottom-1 left-0 h-2.5 w-full text-[#83BC6A]"
+              >
+                <path
+                  d="M2 10C68 3 176 2 258 9"
+                  stroke="currentColor"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                />
+              </svg>
             </span>
           </h1>
-          <p className="rise-in mt-7 max-w-xl text-lead text-ink/80" style={delay(0.5)}>
-            Discover personalised nutrition that fits your lifestyle, supports your health goals and helps you build
-            sustainable habits — without unnecessary restrictions.
+          <p className="mt-6 max-w-lg text-lead text-ink/75">
+            Discover practical nutrition guidance tailored to your routine, familiar Indian meals, and health goals — online or in {site.city}.
           </p>
-          <div className="rise-in mt-9 flex flex-wrap gap-3" style={delay(0.62)}>
+          <div className="mt-8 flex flex-wrap gap-3">
             <BookButton location="hero" />
-            <Link to="/services" className={ctaClass("outline")}>
-              Explore Our Services
+            <Link to="/services" className={ctaClass("outline", "bg-white/85")}>
+              Explore Services
               <CtaArrow />
             </Link>
           </div>
-          <p className="rise-in mt-8 flex items-center gap-2 text-sm font-medium text-forest" style={delay(0.74)}>
-            <MapPin aria-hidden className="size-4 text-coral-deep" />
-            Online &amp; Clinic Consultations Available
-          </p>
         </div>
 
         <div className="lg:col-span-6">
-          <div className="relative mx-auto w-full max-w-md lg:max-w-[30rem]">
-            <div aria-hidden className="blob-a absolute -inset-x-6 top-10 -bottom-6 bg-sage/60" />
-            <div aria-hidden className="absolute -top-6 -right-4 size-28 rounded-full bg-sun/70" />
-            <img
-              src={portrait.url}
-              alt={`Misu, nutritionist at ${site.name}, seated at her clinic desk`}
-              width={1200}
-              height={1500}
-              fetchPriority="high"
-              className="reveal-mask arch relative aspect-[4/5] w-full object-cover shadow-lift"
-            />
-            <div className="rise-in absolute -bottom-6 -left-4 w-32 overflow-hidden rounded-2xl border-4 border-cream shadow-lift sm:w-40 lg:-left-10" style={delay(0.9)}>
-              <img src={bowl.url} alt="Fresh nourish bowl with greens, avocado and chickpeas" width={1120} height={1400} className="aspect-square w-full object-cover" />
+          <div className="relative mx-auto max-w-[25.5rem] pr-14 sm:max-w-[29.5rem] sm:pr-20 lg:-mr-3 lg:ml-auto xl:-mr-12">
+            {/* Handwritten "Healthy Lifestyle~" + heart outside upper-right arch curve */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute top-[6%] -right-2 z-20 flex -rotate-6 items-center gap-1.5 text-[#2E6B34] sm:-right-10 lg:-right-7 xl:-right-10"
+            >
+              <span className="font-script text-2xl leading-[0.95] font-semibold sm:text-[1.85rem]">
+                Healthy
+                <br />
+                Lifestyle~
+              </span>
+              <svg viewBox="0 0 24 22" fill="none" className="mt-2 size-5 shrink-0 sm:size-6">
+                <path
+                  d="M12 19.5C12 19.5 2.5 13.4 2.5 6.8C2.5 4 4.7 1.8 7.4 1.8C9.3 1.8 10.9 2.9 12 4.5C13.1 2.9 14.7 1.8 16.6 1.8C19.3 1.8 21.5 4 21.5 6.8C21.5 13.4 12 19.5 12 19.5Z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </div>
-            <p className="rise-in absolute top-8 -right-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-forest shadow-soft lg:-right-8" style={delay(1)}>
-              {site.city} &amp; Online
-            </p>
-            <HeroDecor />
+
+            {/* Three radiating green strokes sitting over the full-bleed sage wave outside the arch */}
+            <svg
+              aria-hidden
+              viewBox="0 0 56 56"
+              fill="none"
+              className="pointer-events-none absolute right-1.5 bottom-[20%] z-20 w-10 sm:right-2 sm:w-12"
+            >
+              <path
+                d="M8 22L14 6M14 31L31 15M18 42L38 35"
+                stroke="#2E6B34"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            {/* Arched portrait */}
+            <div className="relative z-10 overflow-hidden shadow-lift" style={archStyle}>
+              <img
+                src={images.misuPortrait}
+                alt={`Misu, nutritionist at ${site.name}, reading a nutrition book`}
+                width={682}
+                height={1024}
+                fetchPriority="high"
+                style={archStyle}
+                className="aspect-[4/5] w-full object-cover object-top"
+              />
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Smooth S-wave dipping under text and rising softly under the portrait */}
+      <svg
+        aria-hidden
+        viewBox="0 0 1440 84"
+        fill="none"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 w-full md:h-16"
+      >
+        <path d="M0 16C340 78 960 76 1440 18V84H0V16Z" fill="#FFFDF8" />
+      </svg>
     </section>
   );
 }

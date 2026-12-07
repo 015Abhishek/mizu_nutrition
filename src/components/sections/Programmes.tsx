@@ -1,8 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Check } from "lucide-react";
 
 import { CtaArrow, ctaClass, WhatsAppLink } from "@/components/common/cta";
-import { Reveal } from "@/components/common/Reveal";
 import { programmes, type Programme } from "@/data/programmes";
 import { track } from "@/lib/tracking";
 import { programmeWhatsAppMessage } from "@/lib/whatsapp";
@@ -13,33 +11,34 @@ export function ProgrammeCard({ programme }: { programme: Programme }) {
   return (
     <article
       className={cn(
-        "relative flex h-full flex-col rounded-3xl p-8 transition-all duration-500 hover:-translate-y-1.5 md:p-10",
-        featured ? "bg-forest text-cream shadow-lift" : "border border-forest/15 bg-white text-ink hover:shadow-soft",
+        "flex h-full flex-col rounded-2xl p-7 md:p-8",
+        featured ? "border-2 border-forest bg-white shadow-soft" : "border border-forest/15 bg-white",
       )}
     >
-      {featured ? (
-        <p className="eyebrow absolute -top-3 left-8 rounded-full bg-sun px-4 py-1.5 text-[0.65rem] text-forest-deep">Featured</p>
-      ) : null}
-      <p className={cn("eyebrow", featured ? "text-sun" : "text-coral-deep")}>{programme.duration}</p>
-      <h3 className={cn("mt-4 text-h3 font-medium", featured ? "text-cream" : "text-forest")}>{programme.name}</h3>
-      <p className={cn("mt-3 leading-relaxed", featured ? "text-cream/80" : "text-muted-foreground")}>{programme.summary}</p>
-      <p className={cn("mt-8 border-y py-5 font-display text-3xl", featured ? "border-cream/20" : "border-forest/10 text-forest")}>
+      <div className="flex items-center justify-between gap-2">
+        <p className="eyebrow text-muted-foreground">{programme.duration}</p>
+        {featured ? (
+          <span className="rounded-full bg-sage-soft px-3 py-1 text-xs font-semibold text-forest">Popular</span>
+        ) : null}
+      </div>
+      <h3 className="mt-3 text-h3 font-medium text-forest">{programme.name}</h3>
+      <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{programme.summary}</p>
+      <p className="mt-6 border-y border-forest/10 py-4 font-display text-2xl text-forest">
         {programme.price || "Contact for Pricing"}
       </p>
-      <ul className="mt-6 flex-1 space-y-3">
+      <ul className="mt-6 flex-1 space-y-2.5 text-sm text-ink/85">
         {programme.features.map((f) => (
-          <li key={f} className="flex items-start gap-3">
-            <Check aria-hidden className={cn("mt-1 size-4 shrink-0", featured ? "text-leaf" : "text-forest")} />
+          <li key={f} className="flex items-start gap-2.5">
+            <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-forest" />
             <span>{f}</span>
           </li>
         ))}
       </ul>
-      <div className="mt-8 space-y-3">
+      <div className="mt-7 space-y-2.5">
         <Link
-          to="/book-consultation"
-          search={{}}
+          to="/contact"
           onClick={() => track("programme_selected", { programme: programme.id })}
-          className={ctaClass(featured ? "light" : "primary", "w-full")}
+          className={ctaClass(featured ? "primary" : "outline", "w-full")}
         >
           {programme.cta}
           <CtaArrow />
@@ -47,7 +46,7 @@ export function ProgrammeCard({ programme }: { programme: Programme }) {
         <WhatsAppLink
           location={`programme_${programme.id}`}
           message={programmeWhatsAppMessage(programme.whatsappLabel)}
-          variant={featured ? "ghostLight" : "outline"}
+          variant="outline"
           className="w-full"
         >
           Ask on WhatsApp
@@ -59,12 +58,10 @@ export function ProgrammeCard({ programme }: { programme: Programme }) {
 
 export function ProgrammeGrid() {
   return (
-    <ul className="grid gap-8 lg:grid-cols-3 lg:gap-6">
-      {programmes.map((p, i) => (
+    <ul className={cn("grid gap-6", programmes.length === 2 ? "mx-auto max-w-4xl md:grid-cols-2" : "lg:grid-cols-3")}>
+      {programmes.map((p) => (
         <li key={p.id}>
-          <Reveal delay={i * 0.1} className="h-full">
-            <ProgrammeCard programme={p} />
-          </Reveal>
+          <ProgrammeCard programme={p} />
         </li>
       ))}
     </ul>

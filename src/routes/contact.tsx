@@ -10,8 +10,8 @@ import { pageMeta } from "@/config/seo";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: pageMeta(
-      "Contact Us — Nutrition Consultant in Ahmedabad",
-      "Send an enquiry or request a nutrition consultation with Misu The Diet Guru — online or at the clinic in Ahmedabad.",
+      "Contact Us — Misu The Diet Guru",
+      "Send an enquiry or request a nutrition consultation with Misu The Diet Guru. Clinic timings: 10:30 AM to 1:00 PM.",
     ),
   }),
   component: ContactPage,
@@ -24,7 +24,6 @@ function ContactPage() {
         label="Contact Us"
         title="Let's talk about your health goals."
         text="Send a short enquiry and we will get back to you, or request a consultation with your preferred date and time."
-        tone="bg-sage-soft"
         crumbs={[{ label: "Home", to: "/" }, { label: "Contact Us" }]}
       >
         <BookButton location="contact_hero" />
@@ -35,7 +34,7 @@ function ContactPage() {
         <section className="section-y bg-cream">
           <div className="container-page">
             <h2 className="text-h2 font-medium text-forest">Find the clinic</h2>
-            <div className="mt-10">
+            <div className="mt-8">
               <GoogleMap />
             </div>
           </div>

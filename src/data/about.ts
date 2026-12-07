@@ -1,20 +1,39 @@
-// Professional details must be verified by Misu before publishing.
-// Empty lists are hidden on the website.
+// Verified profile details from Misu The Diet Guru Clinical Nutrition & Lifestyle Counseling Profile.
 export const about = {
   intro:
-    "Healthy living is not about following restrictive diets. It is about understanding your body, making informed food choices and creating sustainable habits that work for your everyday life.",
+    "Misu The Diet Guru is a dedicated clinical nutrition and lifestyle counseling practice focused on sustainable life transformation and the holistic management of multiple health conditions.",
+  founderIntro:
+    "Founded by Misu, a Clinical Dietitian and Lifestyle Counselor, the practice integrates hospital-grade clinical knowledge with practical, individualized nutrition care tailored to everyday living.",
+  recognition: {
+    title: "Inspiring Women of Gujarat",
+    issuer: "Divya Bhaskar News",
+    presentedBy: "Ameesha Patel",
+    summary: "Honored with the “Inspiring Women of Gujarat” award by Divya Bhaskar News, presented by Ameesha Patel.",
+  },
   philosophy: [
-    "Food should fit your life, not the other way round. Guidance starts with what you already eat, your routine and what you enjoy.",
-    "Small, consistent changes are easier to keep than strict short-term plans. The aim is habits you can continue on your own.",
-    "Nutrition guidance works alongside your doctor's advice. It does not replace medical diagnosis or treatment.",
+    "Moving away from temporary fad diets toward clean, evidence-based everyday nutrition.",
+    "Supporting wellness and recovery through targeted food habits while minimizing reliance on unnecessary medication.",
+    "Tailoring every plan to your individual medical profile, daily routine, and lasting lifestyle transformation.",
   ],
   approach: [
-    { title: "Listen first", text: "Every consultation begins with your routine, food preferences, health goals and concerns." },
-    { title: "Plan around your plate", text: "Guidance is built around familiar Indian foods and the way your household cooks and eats." },
-    { title: "Review and adjust", text: "Plans are reviewed and adjusted with you, according to the programme you choose." },
+    {
+      title: "Clinical & body assessment",
+      text: "Reviewing your medical history, body composition, and current dietary routine during your initial consultation.",
+    },
+    {
+      title: "Individualized meal planning",
+      text: "Building practical, clean meal plans suited to your body profile without extreme restriction.",
+    },
+    {
+      title: "Ongoing follow-up guidance",
+      text: "Evaluating progress, modifying your diet plan, and strengthening daily lifestyle habits over follow-up sessions.",
+    },
   ],
-  qualifications: [] as string[],
+  qualifications: ["Master of Science (M.Sc.) in Nutrition", "Bachelor of Science (B.Sc.) in Nutrition"],
   certifications: [] as string[],
-  experience: [] as string[],
+  experience: [
+    "2+ Years of total experience in clinical dietetics and lifestyle counseling",
+    "6 months of clinical hospital dietetics experience at SVP Hospital managing therapeutic nutrition",
+  ],
   milestones: [] as { year: string; title: string; text: string }[],
 };

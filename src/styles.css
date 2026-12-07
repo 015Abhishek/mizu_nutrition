@@ -1,9 +1,6 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ * Keep every @import in this top block, above @theme and the rest of the file.
  */
 @import "tailwindcss" source(none);
 @source "../src";
@@ -11,27 +8,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
-
 @theme inline {
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Caveat", Georgia, cursive;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -72,25 +52,25 @@
   --color-sun: var(--sun);
   --color-sun-soft: var(--sun-soft);
   --color-ink: var(--ink);
-  --shadow-soft: 0 18px 50px -24px color-mix(in oklab, var(--forest) 35%, transparent);
-  --shadow-lift: 0 28px 60px -28px color-mix(in oklab, var(--forest) 45%, transparent);
+  --shadow-soft: 0 1px 3px 0 color-mix(in oklab, var(--forest) 8%, transparent);
+  --shadow-lift: 0 10px 30px -15px color-mix(in oklab, var(--forest) 16%, transparent);
 }
 
 :root {
   --radius: 0.75rem;
-  /* Brand palette (from the website brief) */
+  /* Calm botanical brand palette */
   --forest: oklch(0.37 0.08 152); /* #174B2C */
   --forest-deep: oklch(0.29 0.065 152);
   --leaf: oklch(0.74 0.21 135); /* #69C522 */
   --cream: oklch(0.985 0.015 85); /* #FFF9EF */
   --offwhite: oklch(0.98 0.007 85); /* #FAF8F3 */
   --sage: oklch(0.77 0.045 143); /* #A8BFA3 */
-  --sage-soft: oklch(0.93 0.025 143);
+  --sage-soft: oklch(0.95 0.015 143);
   --coral: oklch(0.73 0.13 28); /* #EF8979 */
   --coral-deep: oklch(0.58 0.15 28);
-  --peach: oklch(0.89 0.045 50); /* #F8D6C4 */
-  --sun: oklch(0.875 0.125 95); /* #F5D66D */
-  --sun-soft: oklch(0.95 0.06 95);
+  --peach: oklch(0.93 0.03 50);
+  --sun: oklch(0.875 0.125 95);
+  --sun-soft: oklch(0.96 0.04 95);
   --ink: oklch(0.31 0.035 155); /* #23352A */
 
   --background: var(--cream);
@@ -109,8 +89,8 @@
   --accent-foreground: var(--forest);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.985 0.015 85);
-  --border: oklch(0.92 0.014 140); /* #E2E8DF */
-  --input: oklch(0.88 0.018 140);
+  --border: oklch(0.91 0.012 140);
+  --input: oklch(0.88 0.016 140);
   --ring: var(--forest);
 }
 
@@ -120,7 +100,7 @@
   }
 
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
@@ -134,7 +114,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 
   :focus-visible {
@@ -145,109 +125,38 @@
 
 @utility container-page {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1200px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 4rem);
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
 @utility section-y {
-  padding-block: clamp(4rem, 9vw, 8rem);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
 }
 
 @utility text-hero {
-  font-size: clamp(2.75rem, 6.2vw, 5rem);
-  line-height: 1.02;
-}
-
-@utility text-h2 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
   line-height: 1.08;
 }
 
+@utility text-h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+}
+
 @utility text-h3 {
-  font-size: clamp(1.375rem, 2.2vw, 2rem);
-  line-height: 1.2;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.25;
 }
 
 @utility text-lead {
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
   line-height: 1.7;
 }
 
 @utility eyebrow {
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-@utility blob-a {
-  border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%;
-}
-
-@utility blob-b {
-  border-radius: 42% 58% 60% 40% / 46% 56% 44% 54%;
-}
-
-@utility arch {
-  border-radius: 999px 999px 1.25rem 1.25rem;
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes reveal-mask {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes drift {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(4deg);
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .rise-in {
-    animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: var(--delay, 0s);
-  }
-
-  .reveal-mask {
-    animation: reveal-mask 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: var(--delay, 0s);
-  }
-
-  .drift {
-    animation: drift 7s ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    scroll-behavior: auto !important;
-  }
 }

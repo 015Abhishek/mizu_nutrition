@@ -1,19 +1,22 @@
 import { createServerFn } from "@tanstack/react-start";
 import { appointmentSchema, enquirySchema, normaliseIndianMobile, type LeadStatus } from "./lead-schemas";
-import { callLeadFunction } from "./leads.server";
+import { handleAppointmentSubmission, handleEnquirySubmission } from "./leads.server";
 
 export const submitEnquiry = createServerFn({ method: "POST" })
   .inputValidator((d) => enquirySchema.parse(d))
   .handler(async ({ data }): Promise<{ status: LeadStatus }> => {
-    const status = await callLeadFunction("submit_enquiry", {
-      _full_name: data.fullName,
-      _mobile_number: normaliseIndianMobile(data.mobile),
-      _email: data.email || null,
-      _service_interest: data.healthGoal || null,
-      _consultation_type: data.consultationType,
-      _preferred_date: data.preferredDate || null,
-      _message: data.message || null,
-      _privacy_consent: data.consent,
+    const mobileNumber = normaliseIndianMobile(data.mobile);
+    if (!mobileNumber) return { status: "invalid" };
+
+    const status = await handleEnquirySubmission({
+      fullName: data.fullName,
+      mobileNumber,
+      email: data.email || null,
+      serviceInterest: data.healthGoal || null,
+      consultationType: data.consultationType,
+      preferredDate: data.preferredDate || null,
+      message: data.message || null,
+      privacyConsent: data.consent,
     });
     return { status };
   });
@@ -21,16 +24,19 @@ export const submitEnquiry = createServerFn({ method: "POST" })
 export const submitAppointmentRequest = createServerFn({ method: "POST" })
   .inputValidator((d) => appointmentSchema.parse(d))
   .handler(async ({ data }): Promise<{ status: LeadStatus }> => {
-    const status = await callLeadFunction("submit_appointment_request", {
-      _full_name: data.fullName,
-      _mobile_number: normaliseIndianMobile(data.mobile),
-      _email: data.email || null,
-      _selected_service: data.service,
-      _consultation_type: data.consultationType,
-      _preferred_date: data.preferredDate,
-      _preferred_time: data.preferredTime,
-      _notes: data.notes || null,
-      _privacy_consent: data.consent,
+    const mobileNumber = normaliseIndianMobile(data.mobile);
+    if (!mobileNumber) return { status: "invalid" };
+
+    const status = await handleAppointmentSubmission({
+      fullName: data.fullName,
+      mobileNumber,
+      email: data.email || null,
+      selectedService: data.service,
+      consultationType: data.consultationType,
+      preferredDate: data.preferredDate,
+      preferredTime: data.preferredTime,
+      notes: data.notes || null,
+      privacyConsent: data.consent,
     });
     return { status };
   });

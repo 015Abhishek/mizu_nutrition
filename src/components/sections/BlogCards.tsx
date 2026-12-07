@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Clock } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 
 import { formatDate, type BlogPost } from "@/data/blog";
 import { cn } from "@/lib/utils";
 
 export function PostMeta({ post, className }: { post: BlogPost; className?: string }) {
   return (
-    <p className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground", className)}>
+    <p className={cn("flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground", className)}>
       <span>{post.author}</span>
       <span aria-hidden>·</span>
       <time dateTime={post.published}>{formatDate(post.published)}</time>
@@ -19,39 +19,38 @@ export function PostMeta({ post, className }: { post: BlogPost; className?: stri
   );
 }
 
-export function BlogCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
+export function BlogCard({ post }: { post: BlogPost }) {
   return (
-    <article className={cn("group h-full", featured && "lg:grid lg:grid-cols-12 lg:items-center lg:gap-10")}>
+    <article className="group flex h-full flex-col rounded-2xl border border-forest/10 bg-white p-6 transition-colors hover:border-forest/25">
+      {post.image ? (
+        <Link to="/blog/$slug" params={{ slug: post.slug }} className="mb-5 block overflow-hidden rounded-xl" tabIndex={-1} aria-hidden>
+          <img
+            src={post.image}
+            alt=""
+            width={1400}
+            height={933}
+            loading="lazy"
+            className="aspect-[16/10] w-full object-cover"
+          />
+        </Link>
+      ) : null}
+      <p className="eyebrow text-muted-foreground">{post.category}</p>
+      <h3 className="mt-2.5 font-display text-xl leading-snug font-medium text-forest">
+        <Link to="/blog/$slug" params={{ slug: post.slug }} className="underline-offset-4 hover:underline">
+          {post.title}
+        </Link>
+      </h3>
+      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
+      <PostMeta post={post} className="mt-4" />
       <Link
         to="/blog/$slug"
         params={{ slug: post.slug }}
-        className={cn("block overflow-hidden rounded-3xl", featured && "lg:col-span-7")}
-        tabIndex={-1}
-        aria-hidden
+        className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest underline-offset-4 hover:underline"
+        aria-label={`Read article: ${post.title}`}
       >
-        <img
-          src={post.image}
-          alt=""
-          width={1400}
-          height={933}
-          loading="lazy"
-          className={cn("w-full object-cover transition-transform duration-700 group-hover:scale-105", featured ? "aspect-[3/2]" : "aspect-[4/3]")}
-        />
+        Read Article
+        <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
       </Link>
-      <div className={cn("pt-6", featured && "lg:col-span-5 lg:pt-0")}>
-        <p className="eyebrow inline-block rounded-full bg-peach px-3 py-1.5 text-[0.65rem] text-forest-deep">{post.category}</p>
-        <h3 className={cn("mt-4 font-display font-medium text-forest", featured ? "text-h3 md:text-4xl md:leading-tight" : "text-2xl leading-snug")}>
-          <Link to="/blog/$slug" params={{ slug: post.slug }} className="underline-offset-4 hover:underline">
-            {post.title}
-          </Link>
-        </h3>
-        <p className="mt-3 leading-relaxed text-muted-foreground">{post.excerpt}</p>
-        <PostMeta post={post} className="mt-4" />
-        <Link to="/blog/$slug" params={{ slug: post.slug }} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest underline-offset-4 hover:underline" aria-label={`Read article: ${post.title}`}>
-          Read Article
-          <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </Link>
-      </div>
     </article>
   );
 }

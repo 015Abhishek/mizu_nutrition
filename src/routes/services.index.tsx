@@ -1,21 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import kitchen from "@/assets/kitchen.jpg.asset.json";
 import { BookButton } from "@/components/common/cta";
 import { CTASection } from "@/components/common/CTASection";
 import { PageHero } from "@/components/common/PageHero";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { FaqSection } from "@/components/sections/HomeSections";
-import { HowItWorks } from "@/components/sections/HowItWorks";
-import { ServiceBentoGrid } from "@/components/sections/ServiceBentoGrid";
-import { WhyChoose } from "@/components/sections/WhyChoose";
+import { CoreServicePillars } from "@/components/sections/HomeServices";
 import { pageMeta } from "@/config/seo";
+import { images } from "@/data/images";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: pageMeta(
-      "Nutrition Services in Ahmedabad & Online",
-      "Explore six personalised nutrition services: weight management, PCOD/PCOS, diabetes and thyroid, skin and hair, pregnancy and lactation, and fitness and lifestyle nutrition.",
+      "Nutrition Services — Misu The Diet Guru",
+      "Clinical Nutrition & Disease Management, Customized Body-Composition Diet Plans, and Clean Eating & Lifestyle Counseling by Misu The Diet Guru.",
     ),
   }),
   component: ServicesPage,
@@ -25,30 +22,27 @@ function ServicesPage() {
   return (
     <>
       <PageHero
-        label="Nutrition Services"
-        title="Guidance shaped around your goals."
-        text="Personalised nutrition begins with listening. Each service is adapted to your routine, food preferences and health needs, online or at the clinic in Ahmedabad."
+        label="Services & Descriptions"
+        title="Clinical nutrition & lifestyle care."
+        text="Clean, evidence-based dietary guidance tailored to your medical profile, body composition, and everyday routine."
         crumbs={[{ label: "Home", to: "/" }, { label: "Services" }]}
-        image={kitchen.url}
+        image={images.kitchen}
         imageAlt="Fresh vegetables and fruit on a bright kitchen counter"
       >
-        <BookButton location="services_hero">Get Personalised Nutrition Guidance</BookButton>
+        <BookButton location="services_hero">Book Consultation</BookButton>
       </PageHero>
       <section className="section-y bg-cream">
         <div className="container-page">
           <SectionHeading
-            label="Six Areas Of Care"
-            title="Choose where you would like to begin."
-            text="Not sure which service fits? Start with a consultation and Misu will guide you to the right one."
+            label="Our Services"
+            title="How Misu supports your health."
+            text="Focused on sustainable life transformation without temporary fad diets or unnecessary medication."
           />
-          <div className="mt-14">
-            <ServiceBentoGrid />
+          <div className="mt-8">
+            <CoreServicePillars />
           </div>
         </div>
       </section>
-      <HowItWorks />
-      <WhyChoose />
-      <FaqSection />
       <CTASection location="services_cta" />
     </>
   );

@@ -2,9 +2,10 @@
 export const site = {
   name: "Misu The Diet Guru",
   shortName: "Misu",
-  tagline: "Personalised nutrition for healthier living",
+  subtitle: "The Diet Guru",
+  tagline: "Heal Through Food. Transform Your Life.",
   description:
-    "Personalised nutrition consultations in Ahmedabad and online — weight management, PCOD/PCOS, diabetes and thyroid, skin and hair, pregnancy and lifestyle nutrition.",
+    "Misu The Diet Guru — Clinical nutrition and lifestyle counseling by Misu (M.Sc., B.Sc. Nutrition). Personalized body-composition diet plans, disease management, and clean eating counseling.",
   city: "Ahmedabad",
   region: "Gujarat",
   country: "India",

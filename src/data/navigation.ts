@@ -3,7 +3,6 @@ export const mainNav = [
   { label: "About Misu", to: "/about" },
   { label: "Services", to: "/services" },
   { label: "Diet Programmes", to: "/diet-programmes" },
-  { label: "Success Stories", to: "/success-stories" },
   { label: "Nutrition Blog", to: "/blog" },
   { label: "Contact Us", to: "/contact" },
 ] as const;

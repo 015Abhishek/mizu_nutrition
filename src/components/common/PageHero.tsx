@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
@@ -8,12 +8,12 @@ export function PageHero({
   title,
   text,
   crumbs,
-  tone = "bg-sage-soft",
+  tone = "bg-offwhite",
   image,
   imageAlt = "",
   children,
 }: {
-  label: string;
+  label?: string;
   title: ReactNode;
   text?: string;
   crumbs?: Crumb[];
@@ -23,25 +23,14 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className={cn("relative overflow-hidden", tone)}>
-      <div aria-hidden className="blob-a absolute -top-24 -right-24 size-80 bg-cream/60" />
-      <div className="container-page relative grid items-center gap-10 py-14 md:py-20 lg:grid-cols-12">
+    <section className={cn("border-b border-forest/10", tone)}>
+      <div className="container-page grid items-center gap-10 py-12 md:py-16 lg:grid-cols-12">
         <div className={cn(image ? "lg:col-span-7" : "lg:col-span-9")}>
           {crumbs ? <Breadcrumbs items={crumbs} /> : null}
-          <p className="eyebrow rise-in mt-6 text-coral-deep">{label}</p>
-          <h1 className="rise-in mt-4 text-h2 font-medium text-balance text-forest md:text-[clamp(2.5rem,5vw,4.25rem)] md:leading-[1.05]" style={{ "--delay": "0.08s" } as CSSProperties}>
-            {title}
-          </h1>
-          {text ? (
-            <p className="rise-in mt-6 max-w-2xl text-lead text-ink/80" style={{ "--delay": "0.16s" } as CSSProperties}>
-              {text}
-            </p>
-          ) : null}
-          {children ? (
-            <div className="rise-in mt-8 flex flex-wrap gap-3" style={{ "--delay": "0.24s" } as CSSProperties}>
-              {children}
-            </div>
-          ) : null}
+          {label ? <p className="eyebrow mt-6 text-muted-foreground">{label}</p> : null}
+          <h1 className="mt-3 text-hero font-medium text-balance text-forest">{title}</h1>
+          {text ? <p className="mt-4 max-w-2xl text-lead text-ink/80">{text}</p> : null}
+          {children ? <div className="mt-7 flex flex-wrap gap-3">{children}</div> : null}
         </div>
         {image ? (
           <div className="lg:col-span-5">
@@ -51,7 +40,7 @@ export function PageHero({
               width={1400}
               height={1050}
               fetchPriority="high"
-              className="reveal-mask blob-b aspect-[4/3] w-full object-cover shadow-lift"
+              className="aspect-[4/3] w-full rounded-2xl object-cover"
             />
           </div>
         ) : null}

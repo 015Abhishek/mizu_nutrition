@@ -25,12 +25,16 @@ export function ContactInfo({ className }: { className?: string }) {
   const wa = whatsappUrl();
   return (
     <ul className={cn("space-y-6", className)}>
-      <Row icon={<MapPin aria-hidden className="size-4" />} label="Clinic">
-        {contact.address || `Clinic consultations in ${site.city}, ${site.region}`}
-      </Row>
-      <Row icon={<Video aria-hidden className="size-4" />} label="Online">
-        {contact.onlineConsultations}
-      </Row>
+      {contact.address ? (
+        <Row icon={<MapPin aria-hidden className="size-4" />} label="Clinic">
+          {contact.address}
+        </Row>
+      ) : null}
+      {contact.onlineConsultations ? (
+        <Row icon={<Video aria-hidden className="size-4" />} label="Online">
+          {contact.onlineConsultations}
+        </Row>
+      ) : null}
       {contact.phone ? (
         <Row icon={<Phone aria-hidden className="size-4" />} label="Phone">
           <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="underline-offset-4 hover:underline" onClick={() => track("phone_click")}>

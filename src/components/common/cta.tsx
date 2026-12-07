@@ -7,14 +7,14 @@ import { track } from "@/lib/tracking";
 import { defaultWhatsAppMessage, whatsappUrl } from "@/lib/whatsapp";
 
 const base =
-  "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0";
+  "group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-sm font-semibold transition-colors duration-200";
 
 const variants = {
-  primary: "bg-forest text-cream shadow-soft hover:bg-forest-deep",
-  outline: "border border-forest/30 text-forest hover:border-forest hover:bg-forest/5",
+  primary: "bg-forest text-cream hover:bg-forest-deep",
+  outline: "border border-forest/25 text-forest hover:border-forest hover:bg-forest/5",
   light: "bg-cream text-forest hover:bg-white",
   ghostLight: "border border-cream/40 text-cream hover:bg-cream/10",
-  whatsapp: "bg-leaf text-forest-deep hover:brightness-95",
+  whatsapp: "bg-leaf/90 text-forest-deep hover:bg-leaf",
 } as const;
 
 export type CtaVariant = keyof typeof variants;
@@ -24,14 +24,13 @@ export function ctaClass(variant: CtaVariant = "primary", className?: string) {
 }
 
 export function CtaArrow() {
-  return <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />;
+  return <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />;
 }
 
 /** The main conversion button: always leads to the booking page. */
 export function BookButton({
-  children = "Book Your Consultation",
+  children = "Book Consultation",
   variant = "primary",
-  service,
   className,
   location,
 }: {
@@ -43,8 +42,7 @@ export function BookButton({
 }) {
   return (
     <Link
-      to="/book-consultation"
-      search={service ? { service } : {}}
+      to="/contact"
       className={ctaClass(variant, className)}
       onClick={() => track("book_consultation_click", { location })}
     >

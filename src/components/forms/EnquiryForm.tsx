@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 import { ctaClass } from "@/components/common/cta";
-import { services } from "@/data/services";
+import { coreServices } from "@/data/services";
 import { enquirySchema, type EnquiryInput } from "@/lib/lead-schemas";
 import { submitEnquiry } from "@/lib/leads.functions";
 import { track } from "@/lib/tracking";
@@ -60,7 +60,7 @@ export function EnquiryForm({ defaultGoal = "" }: { defaultGoal?: string }) {
 
   if (done) {
     return (
-      <div role="status" className="rounded-3xl bg-white p-8 text-center shadow-soft md:p-12">
+      <div role="status" className="rounded-2xl border border-forest/15 bg-white p-8 text-center md:p-12">
         <CircleCheck aria-hidden className="mx-auto size-12 text-forest" strokeWidth={1.5} />
         <h3 className="mt-5 font-display text-2xl font-medium text-forest">Thank you for reaching out.</h3>
         <p className="mt-3 leading-relaxed text-muted-foreground">
@@ -84,7 +84,7 @@ export function EnquiryForm({ defaultGoal = "" }: { defaultGoal?: string }) {
           track("enquiry_form_start");
         }
       }}
-      className="rounded-3xl bg-white p-6 shadow-soft md:p-10"
+      className="rounded-2xl border border-forest/15 bg-white p-6 md:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="enq-name" label="Full Name" error={errors.fullName?.message}>
@@ -99,9 +99,9 @@ export function EnquiryForm({ defaultGoal = "" }: { defaultGoal?: string }) {
         <Field id="enq-goal" label="Health Goal" optional error={errors.healthGoal?.message}>
           <select id="enq-goal" className={inputClass} {...register("healthGoal")}>
             <option value="">Select a goal</option>
-            {services.map((s) => (
-              <option key={s.slug} value={s.shortTitle}>
-                {s.shortTitle}
+            {coreServices.map((s) => (
+              <option key={s.id} value={s.title}>
+                {s.title}
               </option>
             ))}
             <option value="General wellness">General wellness</option>

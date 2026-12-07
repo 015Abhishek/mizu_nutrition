@@ -1,10 +1,5 @@
-import thali from "@/assets/thali.jpg.asset.json";
-import pcos from "@/assets/svc-pcos.jpg.asset.json";
-import weight from "@/assets/svc-weight.jpg.asset.json";
-import breakfast from "@/assets/breakfast.jpg.asset.json";
-import kitchen from "@/assets/kitchen.jpg.asset.json";
-import skin from "@/assets/svc-skin.jpg.asset.json";
 import { site } from "@/config/site";
+import { images } from "@/data/images";
 
 export const blogCategories = [
   "Healthy Recipes",
@@ -22,8 +17,8 @@ export type BlogPost = {
   title: string;
   excerpt: string;
   category: (typeof blogCategories)[number];
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
   author: string;
   published: string;
   updated: string;
@@ -39,7 +34,7 @@ export const posts: BlogPost[] = [
     title: "Building a Balanced Indian Plate",
     excerpt: "A simple way to look at your everyday thali so each meal has variety, colour and balance.",
     category: "Nutrition Tips",
-    image: thali.url,
+    image: images.thali,
     imageAlt: "Balanced Indian thali with rice, dal, vegetables, salad, roti and curd",
     author: site.author,
     published: "2026-12-05",
@@ -76,8 +71,8 @@ export const posts: BlogPost[] = [
     title: "Understanding Nutrition for PCOS",
     excerpt: "Why steady, balanced eating habits matter more than strict food rules when living with PCOS.",
     category: "PCOS & Women's Health",
-    image: pcos.url,
-    imageAlt: "Bowl of yoghurt with seeds, nuts and berries held in two hands",
+    image: images.hero,
+    imageAlt: "Fresh nourish bowl with spinach, avocado, roasted chickpeas and tomatoes",
     author: site.author,
     published: "2026-12-05",
     updated: "2026-12-05",
@@ -112,8 +107,6 @@ export const posts: BlogPost[] = [
     title: "Common Weight Management Myths",
     excerpt: "Skipping meals, banning rice, chasing quick fixes — a calm look at ideas that often do more harm than good.",
     category: "Food Myths",
-    image: weight.url,
-    imageAlt: "Home-style Indian meal with rotis, dal, sabzi, salad and curd",
     author: site.author,
     published: "2026-12-05",
     updated: "2026-12-05",
@@ -144,8 +137,6 @@ export const posts: BlogPost[] = [
     title: "Simple High-Protein Indian Breakfast Ideas",
     excerpt: "Everyday breakfast ideas from the Indian kitchen that bring more protein to the start of your day.",
     category: "Healthy Recipes",
-    image: breakfast.url,
-    imageAlt: "Moong dal chilla with chutney, sprout salad, paneer and buttermilk",
     author: site.author,
     published: "2026-12-05",
     updated: "2026-12-05",
@@ -182,7 +173,7 @@ export const posts: BlogPost[] = [
     title: "How to Build Sustainable Eating Habits",
     excerpt: "Small, repeatable changes are easier to keep than big overhauls. Here is how to begin.",
     category: "Nutrition Tips",
-    image: kitchen.url,
+    image: images.kitchen,
     imageAlt: "Bright kitchen counter with chopped vegetables, fruit and a notebook",
     author: site.author,
     published: "2026-12-05",
@@ -218,8 +209,6 @@ export const posts: BlogPost[] = [
     title: "Nutrition and Healthy Skin",
     excerpt: "How a varied, balanced diet and good hydration contribute to normal skin health.",
     category: "Nutrition Tips",
-    image: skin.url,
-    imageAlt: "Avocado, berries, nuts and seeds arranged on linen",
     author: site.author,
     published: "2026-12-05",
     updated: "2026-12-05",

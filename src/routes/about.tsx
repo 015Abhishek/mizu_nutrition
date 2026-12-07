@@ -1,22 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import portrait from "@/assets/misu-portrait.jpg.asset.json";
-import kitchen from "@/assets/kitchen.jpg.asset.json";
 import { SocialLinks } from "@/components/common/ContactInfo";
 import { BookButton } from "@/components/common/cta";
 import { CTASection } from "@/components/common/CTASection";
-import { Reveal } from "@/components/common/Reveal";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { HowItWorks } from "@/components/sections/HowItWorks";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { pageMeta } from "@/config/seo";
 import { site } from "@/config/site";
 import { about } from "@/data/about";
+import { images } from "@/data/images";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: pageMeta(
-      "About Misu — Nutritionist in Ahmedabad",
-      "Meet Misu, the nutrition guide behind Misu The Diet Guru, and her practical, personalised approach to sustainable healthy eating.",
+      "About Misu — Clinical Dietitian & Lifestyle Counselor",
+      "Misu (M.Sc., B.Sc. Nutrition) is a Clinical Dietitian & Lifestyle Counselor with 2+ years experience including 6 months at SVP Hospital, honored with Divya Bhaskar's Inspiring Women of Gujarat award.",
     ),
   }),
   component: AboutPage,
@@ -26,10 +24,10 @@ function CredentialList({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
     <div>
-      <h3 className="font-display text-2xl font-medium text-forest">{title}</h3>
-      <ul className="mt-4 space-y-2 text-ink/85">
+      <h3 className="font-display text-xl font-medium text-forest">{title}</h3>
+      <ul className="mt-4 space-y-2 text-sm text-ink/85">
         {items.map((item) => (
-          <li key={item} className="border-l-2 border-sage pl-4">
+          <li key={item} className="border-l-2 border-forest/20 pl-4">
             {item}
           </li>
         ))}
@@ -42,68 +40,68 @@ function AboutPage() {
   const hasCredentials = about.qualifications.length + about.certifications.length + about.experience.length > 0;
   return (
     <>
-      <section className="relative overflow-hidden bg-peach/50">
-        <div className="container-page grid items-center gap-12 py-14 lg:grid-cols-12 lg:py-20">
+      <section className="border-b border-forest/10 bg-offwhite">
+        <div className="container-page grid items-center gap-12 py-12 md:py-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="eyebrow rise-in text-coral-deep">About Misu</p>
-            <h1 className="rise-in mt-4 text-hero font-medium text-balance text-forest">
-              Nutrition guidance that feels <em className="text-coral-deep">personal.</em>
-            </h1>
-            <p className="rise-in mt-6 max-w-2xl text-lead text-ink/80">{about.intro}</p>
-            <div className="rise-in mt-8 flex flex-wrap items-center gap-5">
+            <p className="eyebrow text-muted-foreground">Clinical Dietitian &amp; Lifestyle Counselor</p>
+            <h1 className="mt-3 text-hero font-medium text-balance text-forest">{site.tagline}</h1>
+            <p className="mt-5 max-w-2xl text-lead text-ink/80">{about.intro}</p>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
+              {about.founderIntro}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-5">
               <BookButton location="about_hero">Speak With Misu</BookButton>
               <SocialLinks className="text-forest" />
             </div>
           </div>
           <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-sm">
-              <div aria-hidden className="blob-a absolute -inset-5 bg-cream" />
-              <img
-                src={portrait.url}
-                alt={`Misu of ${site.name} at her clinic desk`}
-                width={1200}
-                height={1500}
-                fetchPriority="high"
-                className="reveal-mask arch relative aspect-[4/5] w-full object-cover shadow-lift"
-              />
-            </div>
+            <img
+              src={images.misuPortrait}
+              alt={`Misu of ${site.name} reading a nutrition book`}
+              width={682}
+              height={1024}
+              fetchPriority="high"
+              className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+            />
           </div>
         </div>
       </section>
 
       <section className="section-y bg-cream">
-        <div className="container-page grid gap-14 lg:grid-cols-12">
+        <div className="container-page grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeading label="Nutrition Philosophy" title="Healthy living, without the extremes." />
+            <SectionHeading label="Philosophy" title="Healthy living without the extremes." />
           </div>
           <div className="space-y-6 lg:col-span-7">
-            {about.philosophy.map((p, i) => (
-              <Reveal key={p} delay={i * 0.08}>
-                <p className="border-l-2 border-coral pl-6 font-display text-xl leading-relaxed text-ink md:text-2xl">{p}</p>
-              </Reveal>
+            {about.philosophy.map((p) => (
+              <p key={p} className="border-l-2 border-forest/20 pl-6 text-lead text-ink/85">
+                {p}
+              </p>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-y bg-sage-soft">
-        <div className="container-page grid items-center gap-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-6">
-            <img src={kitchen.url} alt="Fresh vegetables and fruit on a bright kitchen counter" width={1400} height={933} loading="lazy" className="blob-b aspect-[3/2] w-full object-cover shadow-lift" />
-          </Reveal>
+      <section className="section-y bg-offwhite">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <SectionHeading label="Personalised Wellness" title="An approach built around you." />
-            <ol className="mt-10 space-y-8">
-              {about.approach.map((item, i) => (
-                <Reveal key={item.title} delay={i * 0.08}>
-                  <li className="grid list-none grid-cols-[auto_minmax(0,1fr)] gap-5">
-                    <span className="font-display text-4xl text-coral-deep">0{i + 1}</span>
-                    <div>
-                      <h3 className="font-display text-2xl font-medium text-forest">{item.title}</h3>
-                      <p className="mt-2 leading-relaxed text-ink/80">{item.text}</p>
-                    </div>
-                  </li>
-                </Reveal>
+            <img
+              src={images.kitchen}
+              alt="Fresh vegetables and fruit on a sunlit kitchen counter"
+              width={1400}
+              height={933}
+              loading="lazy"
+              className="aspect-[3/2] w-full rounded-2xl object-cover"
+            />
+          </div>
+          <div className="lg:col-span-6">
+            <SectionHeading label="Approach" title="How consultations work." />
+            <ol className="mt-8 space-y-6 border-t border-forest/10 pt-8">
+              {about.approach.map((item) => (
+                <li key={item.title} className="list-none">
+                  <h3 className="font-display text-xl font-medium text-forest">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                </li>
               ))}
             </ol>
           </div>
@@ -111,29 +109,31 @@ function AboutPage() {
       </section>
 
       {hasCredentials ? (
-        <section className="section-y bg-offwhite">
+        <section className="section-y bg-cream">
           <div className="container-page">
-            <SectionHeading label="Professional Background" title="Qualifications & experience." />
-            <div className="mt-12 grid gap-12 md:grid-cols-3">
-              <CredentialList title="Education" items={about.qualifications} />
-              <CredentialList title="Certifications" items={about.certifications} />
-              <CredentialList title="Experience" items={about.experience} />
+            <SectionHeading label="Background" title="Qualifications, hospital experience & recognition." />
+            <div className="mt-10 grid gap-10 md:grid-cols-3">
+              <CredentialList title="Academic Qualifications" items={about.qualifications} />
+              <CredentialList title="Clinical Experience" items={about.experience} />
+              <CredentialList title="Recognition" items={[about.recognition.summary]} />
             </div>
           </div>
         </section>
       ) : null}
 
+      <Testimonials className="border-forest/5 bg-offwhite" />
+
       {about.milestones.length > 0 ? (
-        <section className="section-y bg-cream">
+        <section className="section-y bg-offwhite">
           <div className="container-page">
-            <SectionHeading label="Professional Journey" title="Milestones along the way." />
-            <ol className="mt-12 space-y-10 border-l border-forest/20 pl-8">
+            <SectionHeading label="Journey" title="Milestones along the way." />
+            <ol className="mt-10 space-y-8 border-l border-forest/20 pl-8">
               {about.milestones.map((m) => (
                 <li key={m.year + m.title} className="relative">
-                  <span aria-hidden className="absolute top-2 -left-[2.3rem] size-3 rounded-full bg-coral" />
-                  <p className="eyebrow text-coral-deep">{m.year}</p>
-                  <h3 className="mt-2 font-display text-2xl font-medium text-forest">{m.title}</h3>
-                  <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">{m.text}</p>
+                  <span aria-hidden className="absolute top-2 -left-[2.3rem] size-2.5 rounded-full bg-forest" />
+                  <p className="eyebrow text-muted-foreground">{m.year}</p>
+                  <h3 className="mt-1.5 font-display text-xl font-medium text-forest">{m.title}</h3>
+                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">{m.text}</p>
                 </li>
               ))}
             </ol>
@@ -141,7 +141,6 @@ function AboutPage() {
         </section>
       ) : null}
 
-      <HowItWorks />
       <CTASection location="about_cta" buttonLabel="Speak With Misu" />
     </>
   );
