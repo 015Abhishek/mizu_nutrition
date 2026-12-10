@@ -11,8 +11,8 @@ export function ProgrammeCard({ programme }: { programme: Programme }) {
   return (
     <article
       className={cn(
-        "flex h-full flex-col rounded-2xl p-7 md:p-8",
-        featured ? "border-2 border-forest bg-white shadow-soft" : "border border-forest/15 bg-white",
+        "flex h-full flex-col rounded-2xl p-7 shadow-lift md:p-8",
+        featured ? "border-2 border-forest bg-white" : "border border-forest/15 bg-white",
       )}
     >
       <div className="flex items-center justify-between gap-2">

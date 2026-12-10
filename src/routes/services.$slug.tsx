@@ -200,13 +200,21 @@ function ServicePage() {
           />
           <ul className="mt-8 grid gap-5 md:grid-cols-2">
             {programmes.map((p) => (
-              <li key={p.id} className="rounded-2xl border border-forest/10 bg-white p-6 shadow-soft">
-                <div className="flex items-baseline justify-between gap-3">
-                  <p className="eyebrow text-muted-foreground">{p.duration}</p>
-                  <span className="font-display text-2xl font-medium text-[#28592D]">{p.price}</span>
-                </div>
-                <h3 className="mt-2 font-display text-xl font-medium text-forest">{p.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.summary}</p>
+              <li key={p.id}>
+                <Link
+                  to="/diet-programmes"
+                  className="block h-full rounded-2xl border border-forest/10 bg-white p-6 shadow-soft transition-colors hover:border-forest/30"
+                >
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="eyebrow text-muted-foreground">{p.duration}</p>
+                    <span className="font-display text-2xl font-medium text-[#28592D]">{p.price}</span>
+                  </div>
+                  <h3 className="mt-2 font-display text-xl font-medium text-forest">{p.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.summary}</p>
+                  <p className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#28592D] group-hover:underline">
+                    View Diet Programmes →
+                  </p>
+                </Link>
               </li>
             ))}
           </ul>

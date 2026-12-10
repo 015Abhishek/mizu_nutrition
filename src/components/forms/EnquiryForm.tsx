@@ -88,13 +88,27 @@ export function EnquiryForm({ defaultGoal = "" }: { defaultGoal?: string }) {
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="enq-name" label="Full Name" error={errors.fullName?.message}>
-          <input id="enq-name" autoComplete="name" className={inputClass} {...fieldA11y("enq-name", errors.fullName?.message)} {...register("fullName")} />
+          <input id="enq-name" autoComplete="name" placeholder="e.g. name" className={inputClass} {...fieldA11y("enq-name", errors.fullName?.message)} {...register("fullName")} />
         </Field>
         <Field id="enq-mobile" label="Mobile Number" error={errors.mobile?.message}>
-          <input id="enq-mobile" type="tel" inputMode="tel" autoComplete="tel" placeholder="10-digit mobile number" className={inputClass} {...fieldA11y("enq-mobile", errors.mobile?.message)} {...register("mobile")} />
+          <input
+            id="enq-mobile"
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel"
+            maxLength={10}
+            placeholder="10-digit mobile number"
+            className={inputClass}
+            {...fieldA11y("enq-mobile", errors.mobile?.message)}
+            {...register("mobile", {
+              onChange: (e) => {
+                e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+              },
+            })}
+          />
         </Field>
         <Field id="enq-email" label="Email Address" optional error={errors.email?.message}>
-          <input id="enq-email" type="email" autoComplete="email" className={inputClass} {...fieldA11y("enq-email", errors.email?.message)} {...register("email")} />
+          <input id="enq-email" type="email" autoComplete="email" placeholder="e.g. name@example.com" className={inputClass} {...fieldA11y("enq-email", errors.email?.message)} {...register("email")} />
         </Field>
         <Field id="enq-goal" label="Health Goal" optional error={errors.healthGoal?.message}>
           <select id="enq-goal" className={inputClass} {...register("healthGoal")}>
@@ -107,25 +121,6 @@ export function EnquiryForm({ defaultGoal = "" }: { defaultGoal?: string }) {
             <option value="General wellness">General wellness</option>
           </select>
         </Field>
-        <div className="sm:col-span-2">
-          <Controller
-            control={control}
-            name="consultationType"
-            render={({ field }) => (
-              <ChoiceCards
-                name="enq-type"
-                legend="Preferred Consultation Type"
-                value={field.value}
-                onChange={field.onChange}
-                error={errors.consultationType?.message}
-                options={[
-                  { value: "online", label: "Online Consultation" },
-                  { value: "clinic", label: "Clinic Consultation" },
-                ]}
-              />
-            )}
-          />
-        </div>
         <Field id="enq-date" label="Preferred Date" optional error={errors.preferredDate?.message} className="sm:col-span-2">
           <input id="enq-date" type="date" min={today || undefined} className={inputClass} {...register("preferredDate")} />
         </Field>

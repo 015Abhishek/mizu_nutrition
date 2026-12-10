@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { BookButton, WhatsAppLink } from "@/components/common/cta";
 import { SocialLinks } from "@/components/common/ContactInfo";
@@ -21,11 +21,38 @@ const linkClass =
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
+
+  useEffect(() => {
+    lastY.current = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y < 24) {
+        setHidden(false);
+        lastY.current = y;
+        return;
+      }
+      if (Math.abs(y - lastY.current) < 8) return;
+      setHidden(y > lastY.current && y > 80);
+      lastY.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-forest/5 bg-[#FAFBF5]/95 backdrop-blur-sm">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 bg-transparent transition-transform duration-300 ${
+        hidden && !open ? "-translate-y-full" : "translate-y-0"
+      }`}
+    >
       <div className="mx-auto flex h-20 w-full max-w-[1380px] items-center justify-between gap-6 px-5 md:px-8">
-        <Link to="/" aria-label={`${site.name} — home`} className="flex shrink-0 items-center gap-3">
+        <Link
+          to="/"
+          aria-label={`${site.name} — home`}
+          className="flex shrink-0 items-center gap-3 rounded-full bg-[#FAFBF5]/80 px-3 py-1.5 backdrop-blur-md"
+        >
           <img
             src={images.logo}
             alt=""
@@ -41,7 +68,7 @@ export function Header() {
 
         <nav
           aria-label="Main"
-          className="hidden items-center gap-1.5 rounded-full border border-black/75 px-2 py-1 xl:flex 2xl:gap-3"
+          className="hidden items-center gap-1.5 rounded-full border border-black/75 bg-[#FAFBF5] px-2 py-1 shadow-soft xl:flex 2xl:gap-3"
         >
           {mainNav.map((item) =>
             item.to === "/services" ? (

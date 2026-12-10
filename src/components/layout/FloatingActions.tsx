@@ -6,7 +6,7 @@ import { track } from "@/lib/tracking";
 import { messageForPath, whatsappUrl } from "@/lib/whatsapp";
 
 const floatingCircleClass =
-  "grid size-12 place-items-center rounded-full bg-forest text-cream shadow-lift transition-opacity hover:opacity-90";
+  "grid size-12 place-items-center rounded-full border border-white/80 bg-forest text-cream shadow-lift transition-opacity hover:opacity-90";
 
 /** Desktop floating Call & WhatsApp buttons stacked in bottom-right corner. */
 export function FloatingContactButtons() {

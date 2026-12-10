@@ -2,10 +2,10 @@
 export const images = {
   logo: "/images/logo.png",
   hero: "/images/hero.jpg",
-  misuPortrait: "/images/misu-portrait.jpg",
+  misuPortrait: "/images/misu-portrait.webp",
   kitchen: "/images/kitchen.jpg",
   thali: "/images/thali.jpg",
-  serviceClinical: "/images/service-clinical.jpg",
+  serviceClinical: "/images/misu-clinical.webp",
   serviceBody: "/images/service-body.jpg",
-  serviceLifestyle: "/images/kitchen.jpg",
+  serviceLifestyle: "/images/misu-lifestyle.webp",
 } as const;
