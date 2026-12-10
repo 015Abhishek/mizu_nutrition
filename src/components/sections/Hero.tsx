@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Leaf } from "lucide-react";
 
 import { BookButton, CtaArrow, ctaClass } from "@/components/common/cta";
 import { site } from "@/config/site";
@@ -11,7 +10,7 @@ const archStyle = {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#FAFBF5]">
+    <section className="relative overflow-hidden bg-[#FAFBF5] pt-20 md:pt-24">
       {/* Full-bleed background waves flowing edge-to-edge */}
       <svg
         aria-hidden
@@ -33,11 +32,7 @@ export function Hero() {
 
       <div className="container-page relative z-10 grid items-center gap-10 pt-10 pb-16 md:pt-12 md:pb-20 lg:grid-cols-12 lg:gap-8 lg:pt-14 lg:pb-20">
         <div className="lg:col-span-6">
-          <p className="inline-flex items-center gap-2 rounded-full bg-[#E4F0D6] px-3.5 py-1.5 text-xs font-medium text-[#28592D]">
-            <Leaf aria-hidden className="size-3.5" />
-            Healthy Choices. Everyday Balance.
-          </p>
-          <h1 className="mt-5 text-hero font-medium text-balance text-[#1F3124]">
+          <h1 className="text-hero font-medium text-balance text-[#1F3124]">
             Personalised nutrition built around your{" "}
             <span className="relative inline-block text-[#3A7D38]">
               everyday life.

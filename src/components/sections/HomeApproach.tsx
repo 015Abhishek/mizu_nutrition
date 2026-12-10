@@ -5,16 +5,19 @@ import { CtaArrow, ctaClass } from "@/components/common/cta";
 
 const trustHighlights = [
   {
+    num: "01",
     icon: GraduationCap,
     title: "Academic Training",
     text: "M.Sc. & B.Sc. in Nutrition.",
   },
   {
+    num: "02",
     icon: Stethoscope,
     title: "Hospital Experience",
     text: "2+ years clinical experience, including 6 months at SVP Hospital.",
   },
   {
+    num: "03",
     icon: Award,
     title: "Award Recognition",
     text: "“Inspiring Women of Gujarat” by Divya Bhaskar News.",
@@ -24,21 +27,15 @@ const trustHighlights = [
 /** Concise Home trust highlight band linking to Misu's full biography on /about. */
 export function HomeApproach() {
   return (
-    <section className="relative overflow-hidden border-t border-forest/5 bg-[#FFFDF8] py-16 md:py-20">
-      <svg
-        aria-hidden
-        viewBox="0 0 1440 280"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 w-full"
-      >
-        <path d="M0 190C360 110 720 230 1120 130C1260 95 1365 45 1440 20V280H0V190Z" fill="#EDF4E2" opacity="0.65" />
-      </svg>
-
-      <div className="container-page relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    <section className="border-t border-forest/10 bg-[#FFFDF8] py-16 md:py-22">
+      <div className="container-page grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5">
           <div className="flex items-center gap-3">
             <p className="eyebrow text-[#3A7D38]">Why Misu</p>
             <span aria-hidden className="h-px w-12 bg-forest/20" />
+            <span aria-hidden className="-rotate-2 font-script text-2xl font-semibold text-[#2E6B34]">
+              Trusted Care~
+            </span>
           </div>
           <h2 className="mt-3 text-h2 font-medium text-balance text-[#1F3124]">
             Clinical expertise. <span className="text-[#3A7D38]">Personal care.</span>
@@ -54,17 +51,19 @@ export function HomeApproach() {
           </div>
         </div>
 
-        <ul className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
-          {trustHighlights.map(({ icon: Icon, title, text }) => (
-            <li
-              key={title}
-              className="flex flex-col items-center rounded-2xl border border-forest/10 bg-white px-5 py-7 text-center shadow-soft"
-            >
-              <span className="grid size-12 place-items-center rounded-2xl bg-[#E7F2D9] text-[#28592D]">
-                <Icon aria-hidden className="size-5" strokeWidth={1.75} />
+        <ul className="divide-y divide-forest/10 border-y border-forest/10 lg:col-span-7">
+          {trustHighlights.map(({ num, icon: Icon, title, text }) => (
+            <li key={title} className="flex items-start gap-5 py-6 first:pt-5 last:pb-5">
+              <span className="font-display text-sm font-medium tracking-wider text-[#3A7D38]/75 pt-1">
+                {num}
               </span>
-              <h3 className="mt-4 font-display text-lg font-medium text-[#1F3124]">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-forest/10 bg-[#F3F7EC] text-[#28592D]">
+                <Icon aria-hidden className="size-4" strokeWidth={1.75} />
+              </span>
+              <div>
+                <h3 className="font-display text-lg font-medium text-[#1F3124]">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </div>
             </li>
           ))}
         </ul>

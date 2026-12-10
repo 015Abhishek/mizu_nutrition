@@ -23,9 +23,9 @@ export const Route = createFileRoute("/about")({
 function CredentialList({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
-    <div>
-      <h3 className="font-display text-xl font-medium text-forest">{title}</h3>
-      <ul className="mt-4 space-y-2 text-sm text-ink/85">
+    <div className="h-full rounded-2xl border border-forest/10 bg-white p-6 shadow-lift md:p-7">
+      <h3 className="font-display text-xl font-medium text-[#1F3124]">{title}</h3>
+      <ul className="mt-4 space-y-2.5 text-sm text-ink/85">
         {items.map((item) => (
           <li key={item} className="border-l-2 border-forest/20 pl-4">
             {item}
@@ -40,11 +40,14 @@ function AboutPage() {
   const hasCredentials = about.qualifications.length + about.certifications.length + about.experience.length > 0;
   return (
     <>
-      <section className="border-b border-forest/10 bg-offwhite">
-        <div className="container-page grid items-center gap-12 py-12 md:py-16 lg:grid-cols-12">
+      <section className="relative overflow-hidden border-b border-forest/10 bg-[#FAFBF5]">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 -right-24 size-[28rem] rounded-full bg-[#E4F0D6]/55 blur-3xl"
+        />
+        <div className="container-page relative z-10 grid items-center gap-12 pt-28 pb-12 md:pt-32 md:pb-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="eyebrow text-muted-foreground">Clinical Dietitian &amp; Lifestyle Counselor</p>
-            <h1 className="mt-3 text-hero font-medium text-balance text-forest">{site.tagline}</h1>
+            <h1 className="text-hero font-medium text-balance text-[#1F3124]">{site.tagline}</h1>
             <p className="mt-5 max-w-2xl text-lead text-ink/80">{about.intro}</p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
               {about.founderIntro}
@@ -55,14 +58,22 @@ function AboutPage() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <img
-              src={images.misuPortrait}
-              alt={`Misu of ${site.name} reading a nutrition book`}
-              width={682}
-              height={1024}
-              fetchPriority="high"
-              className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
-            />
+            <div className="relative rounded-3xl border border-forest/15 bg-white p-2.5 shadow-lift">
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -top-4 right-4 z-20 -rotate-6 rounded-full bg-[#FAFBF5] px-3 py-1 font-script text-2xl font-semibold text-[#2E6B34] shadow-soft"
+              >
+                Hospital-Trained~
+              </span>
+              <img
+                src={images.misuPortrait}
+                alt={`Misu of ${site.name} reading a nutrition book`}
+                width={682}
+                height={1024}
+                fetchPriority="high"
+                className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+              />
+            </div>
           </div>
         </div>
       </section>

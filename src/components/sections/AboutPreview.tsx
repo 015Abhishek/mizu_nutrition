@@ -98,6 +98,9 @@ export function AboutPreview() {
           <div className="flex items-center gap-3">
             <p className="eyebrow text-[#3A7D38]">Our Focus</p>
             <span aria-hidden className="h-px w-12 bg-forest/20" />
+            <span aria-hidden className="-rotate-3 font-script text-2xl font-semibold text-[#2E6B34]">
+              Real Food. Real Balance~
+            </span>
           </div>
           <h2 className="mt-3 text-h2 font-medium text-balance text-[#1F3124]">
             Clean nutrition for <span className="text-[#3A7D38]">lasting wellness.</span>
